@@ -1,5 +1,7 @@
 # Basjoo
 
+> **Credit:** This repository is a copy of [haoyiyin/basjoo](https://github.com/haoyiyin/basjoo). All credit for the original work goes to its authors and contributors.
+
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
