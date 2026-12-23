@@ -1089,7 +1089,12 @@ def _import_scrapling_module():
     """Import scrapling-service/main.py with mocked dependencies."""
     import sys
     import importlib.util
+    from pathlib import Path
     from unittest.mock import MagicMock
+
+    # Installed from scrapling-service/requirements.txt, not the backend's
+    pytest.importorskip("bs4")
+    pytest.importorskip("readability")
 
     # Mock curl_cffi if not installed
     if "curl_cffi" not in sys.modules:
@@ -1101,7 +1106,9 @@ def _import_scrapling_module():
 
     # Use a unique module name to avoid conflicts
     module_name = f"scrapling_test_{id(_import_scrapling_module)}"
-    scrapling_path = "/Users/yi/Documents/Projects/basjoo/scrapling-service/main.py"
+    scrapling_path = (
+        Path(__file__).resolve().parents[2] / "scrapling-service" / "main.py"
+    )
     spec = importlib.util.spec_from_file_location(module_name, scrapling_path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = mod
